@@ -1,0 +1,55 @@
+-- Create the GUI Container
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MyCustomMenu"
+ScreenGui.ResetOnSpawn = false
+-- Protect GUI from basic detection scripts
+if syn and syn.protect_gui then syn.protect_gui(ScreenGui) end 
+ScreenGui.Parent = game:GetService("CoreGui") or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+-- Create the Main Frame
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 300, 0, 200)
+Frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.BorderSizePixel = 0
+Frame.Active = true
+Frame.Draggable = true -- Allows you to drag the GUI around the screen
+Frame.Parent = ScreenGui
+
+-- Create a Corner Smoothness Effect
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 10)
+UICorner.Parent = Frame
+
+-- Create a Title Label
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Text = "My First Script GUI"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 20
+Title.Parent = Frame
+
+-- Create a Functional Button
+local Button = Instance.new("TextButton")
+Button.Size = UDim2.new(0, 200, 0, 50)
+Button.Position = UDim2.new(0.5, -100, 0.5, 0)
+Button.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+Button.Text = "Click Me!"
+Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button.Font = Enum.Font.SourceSans
+Button.TextSize = 18
+Button.Parent = Frame
+
+local ButtonCorner = Instance.new("UICorner")
+ButtonCorner.CornerRadius = UDim.new(0, 8)
+ButtonCorner.Parent = Button
+
+-- Button Functionality
+Button.MouseButton1Click:Connect(function()
+    print("The GUI button was successfully clicked!")
+    Button.Text = "Clicked!"
+    wait(1)
+    Button.Text = "Click Me!"
+end)
